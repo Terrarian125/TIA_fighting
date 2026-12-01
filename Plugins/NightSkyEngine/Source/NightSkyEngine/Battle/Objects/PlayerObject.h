@@ -263,7 +263,7 @@ struct FPlayerObjectLog : public FBattleObjectLog
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
 	int32 ComboCounter;
 
-	//このゲーム用のヒットカウント。前回のHITから５秒以内にヒットが続けばカウントアップ、５秒以上空くとリセットされる！
+	//このゲーム用のヒットカウントとタイマー
 	int32 FiveHitCount = 0;
 	int32 FiveHitTimer = 0;
 	
@@ -531,7 +531,7 @@ public:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
 	int32 ComboCounter;
 
-	//このゲーム用のヒットカウント。前回のHITから５秒以内にヒットが続けばカウントアップ、５秒以上空くとリセットされる！
+	//このゲーム用のヒットカウントとタイマー
 	int32 FiveHitCount = 0;
 	int32 FiveHitTimer = 0;
 	

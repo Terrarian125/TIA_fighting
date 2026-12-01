@@ -892,6 +892,19 @@ void APlayerObject::HandleHitAction(EHitAction HACT)
 
 	Enemy->ComboCounter++;
 
+	//5連続ヒット判定
+	if (Enemy->FiveHitTimer > 0)
+	{
+		Enemy->FiveHitCount++;
+	}
+	else
+	{
+		Enemy->FiveHitCount = 1;
+	}
+
+	//5秒（60FPS換算で300フレーム）
+	Enemy->FiveHitTimer = 300;
+
 	if (ReceivedHitCommon.DeathCamOverride)
 		PlayerFlags |= PLF_DeathCamOverride;
 
