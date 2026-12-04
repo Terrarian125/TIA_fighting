@@ -938,6 +938,13 @@ void APlayerObject::HandleHitAction(EHitAction HACT)
 		FinalDamage = FinalDamage * OtgProration / 100;
 
 	CurrentHealth -= FinalDamage;
+
+	// 5連続でヒットしたら強制負け
+	if (Enemy->FiveHitCount >= 5)
+	{
+		CurrentHealth = 0;
+	}
+
 	if (CurrentHealth > 0)
 	{
 		if (IsMainPlayer())
@@ -3112,6 +3119,11 @@ void APlayerObject::RoundInit(bool ResetHealth)
 	TotalProration = 10000;
 	ComboCounter = 0;
 	ComboTimer = 0;
+
+	// 5連続ヒット判定をリセット
+	FiveHitCount = 0;
+	FiveHitTimer = 0;
+
 	ThrowTechWindow = 6;
 	InvulnFlags = 0;
 	PlayerFlags &= ~PLF_IsDead;
