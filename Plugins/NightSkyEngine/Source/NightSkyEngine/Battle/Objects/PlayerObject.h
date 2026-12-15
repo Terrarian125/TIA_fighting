@@ -532,6 +532,7 @@ public:
 	int32 ComboCounter;
 
 	//このゲーム用のヒットカウントとタイマー
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
 	int32 FiveHitCount = 0;
 	int32 FiveHitTimer = 0;
 	

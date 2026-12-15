@@ -57,6 +57,10 @@ public:
 	UPROPERTY(BlueprintReadOnly)
 	int P2ComboCounter;
 	UPROPERTY(BlueprintReadOnly)
+	int P1FiveHitCount = 0;
+	UPROPERTY(BlueprintReadOnly)
+	int P2FiveHitCount = 0;
+	UPROPERTY(BlueprintReadOnly)
 	int Ping;
 	UPROPERTY(BlueprintReadOnly)
 	int RollbackFrames;
